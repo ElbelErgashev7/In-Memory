@@ -15,11 +15,12 @@ interface TransactionService {
 @Service
 class TransactionImpl(private val accountRepository: AccountRepository) : TransactionService {
     override fun setDeposit(accountId: Long, amount: BigDecimal) {
-            accountRepository.updateBalanceById(amount, accountId)
+        accountRepository.updateBalanceById(amount, accountId)
     }
 
     override fun getWithdraw(accountId: Long): Account {
-        return accountRepository.findById(accountId).orElseThrow { RuntimeException("Account not found") }
+        return accountRepository.findById(accountId)
+            .orElseThrow { RuntimeException("Account not found") }
     }
 
     override fun pay(fromAccountId: Long, toAccountId: Long, amount: BigDecimal) {
@@ -41,19 +42,20 @@ class Controller(private val transactionService: TransactionService) {
 
     @PostMapping("/deposit/{accountId}")
     fun setDeposit(@PathVariable accountId: Long, @RequestParam amount: BigDecimal) {
-       return transactionService.setDeposit(accountId, amount)
+        return transactionService.setDeposit(accountId, amount)
     }
 
     @GetMapping("/withdraw/{accountId}")
     fun getWithdraw(@PathVariable accountId: Long): Account? {
-       return transactionService.getWithdraw(accountId)
+        return transactionService.getWithdraw(accountId)
     }
 
     @PostMapping("/transfer/{fromAccountId}/{toAccountId}")
     fun pay(
         @PathVariable fromAccountId: Long,
         @PathVariable toAccountId: Long,
-        @RequestParam amount: BigDecimal ) {
+        @RequestParam amount: BigDecimal
+    ) {
         return transactionService.pay(fromAccountId, toAccountId, amount)
     }
 

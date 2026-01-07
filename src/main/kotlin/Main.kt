@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 @SpringBootApplication
 @Configuration
-class MyApplication{
+class Main {
 
     @Bean
     fun openAPI(): OpenAPI {
@@ -33,5 +33,5 @@ class MyApplication{
 }
 
 fun main(args: Array<String>) {
-    runApplication<MyApplication>(*args)
+    runApplication<Main>(*args)
 }

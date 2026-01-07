@@ -16,7 +16,7 @@ class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long = 0
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     var username: String = ""
 
     @Column(nullable = false)
@@ -28,7 +28,7 @@ data class UserDto(
     var username: String,
     var email: String,
     var isComparate: Boolean
-) {}
+)
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 interface UserMapper {

@@ -62,7 +62,7 @@ interface AccountRepository : CrudRepository<Account, Long> {
 
 data class AccountDto(
     val userId: Long,
-    )
+)
 
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
@@ -77,7 +77,7 @@ interface AccountMapper {
 interface AccountService {
     fun save(userId: Long, accountDto: AccountDto): Account
     fun findById(id: Long): Account
-    fun update(balance: BigDecimal,userId: Long)
+    fun update(balance: BigDecimal, userId: Long)
 }
 
 @Controller
@@ -120,7 +120,7 @@ class AccountController(
     @PostMapping("/accounts/userId/{userId}")
     fun save(@PathVariable userId: Long): Account {
         val accountDto = AccountDto(userId)
-        return accountService.save(userId,accountDto)
+        return accountService.save(userId, accountDto)
     }
 
     @GetMapping("/accounts/{id}")
